@@ -8,10 +8,10 @@ All services are required to run the minimalist instance of LaSuite Meet. Click 
 
 | Service           | Purpose | Example Config                                           |
 |-------------------|---------|----------------------------------------------------------|
-| **PostgreSQL**    | Main database | [compose.yaml](../examples/compose/compose.yaml)         |
-| **Redis**         | Cache & sessions | [compose.yaml](../examples/compose/compose.yaml)         |
-| **Livekit**       | Real-time communication | [compose.yaml](../examples/compose/compose.yaml)         |
-| **OIDC Provider** | User authentication | [Keycloak setup](../examples/compose/keycloak/README.md) |
+| **PostgreSQL**    | Main database | [compose.yml](../../deploy/docker/compose.yml)         |
+| **Redis**         | Cache & sessions | [compose.yml](../../deploy/docker/compose.yml)         |
+| **Livekit**       | Real-time communication | [compose.yml](../../deploy/docker/compose.yml)         |
+| **OIDC Provider** | User authentication | [Keycloak setup](../../deploy/docker/examples/keycloak/README.md) |
 | **SMTP Service**  | Email notifications | -                                                        |
 
 > [!NOTE] Some advanced features, as Recording and transcription, require additional services (MinIO, email). See `/features` folder for details.
@@ -37,7 +37,7 @@ For older versions of Docker Engine that do not include Docker Compose:
 
 ```bash
 mkdir -p meet/env.d && cd meet
-curl -o compose.yaml https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/docs/examples/compose/compose.yaml
+curl -o compose.yml https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/deploy/docker/compose.yml
 curl -o .env https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/env.d/production.dist/hosts
 curl -o env.d/common https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/env.d/production.dist/common
 curl -o env.d/postgresql https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/env.d/production.dist/postgresql
@@ -47,7 +47,7 @@ curl -o default.conf.template https://raw.githubusercontent.com/suitenumerique/m
 
 ## Step 2: Configuration
 
-Meet configuration is achieved through environment variables. We provide a [detailed description of all variables](../../src/helm/meet/README.md).
+Meet configuration is achieved through environment variables. We provide a [detailed description of all variables](../../deploy/kubernetes/helm/meet/README.md).
 
 In this example, we assume the following services:
 
@@ -61,7 +61,7 @@ In this example, we assume the following services:
 
 Authentication in Meet is managed through Open ID Connect protocol. A functional Identity Provider implementing this protocol is required.
 
-For guidance, refer to our [Keycloak deployment example](../examples/compose/keycloak/README.md).
+For guidance, refer to our [Keycloak deployment example](../../deploy/docker/examples/keycloak/README.md).
 
 If using Keycloak as your Identity Provider, in `env.d/common` set `OIDC_RP_CLIENT_ID` and `OIDC_RP_CLIENT_SECRET` variables with those of the OIDC client created for Meet. By default we have set `meet` as the realm name, if you have named your realm differently, update the value `REALM_NAME` in `.env`
 
@@ -146,7 +146,7 @@ ufw enable
 
 If you have your own certificates and proxy setup, you can skip this part.
 
-You can follow our [nginx proxy example](../examples/compose/nginx-proxy/README.md) with automatic generation and renewal of certificate with Let's Encrypt. 
+You can follow our [nginx proxy example](../../deploy/docker/examples/nginx-proxy/README.md) with automatic generation and renewal of certificate with Let's Encrypt. 
 
 You will need to uncomment the environment and network sections in compose file and update it with your values.
 

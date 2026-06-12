@@ -102,7 +102,7 @@ k8s_yaml(secret_yaml_generic(
     from_env_file="../env.d/development/kube-secret"
 ))
 
-k8s_yaml(local('cd ../src/helm && helmfile -n meet -e ${DEV_ENV:-dev-keycloak} template .'))
+k8s_yaml(local('cd ../deploy/kubernetes/helm && helmfile -n meet -e ${DEV_ENV:-dev-keycloak} template .'))
 
 k8s_resource('minio-bucket', resource_deps=['minio'])
 k8s_resource('meet-backend', resource_deps=['postgresql', 'minio', 'redis', 'livekit-livekit-server'])

@@ -44,6 +44,6 @@ if [ -n "$CUSTOM_LOGO_URL" ]; then
 fi
 
 mv src/backend/* ./
-mv deploy/paas/* ./
+mv deploy/paas/servers.conf.erb ./
 
 echo "3.13" > .python-version

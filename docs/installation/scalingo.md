@@ -37,8 +37,8 @@ scalingo env-set LASUITE_APP_NAME="meet"
 scalingo env-set LASUITE_BACKEND_DIR="."
 scalingo env-set LASUITE_FRONTEND_DIR="src/frontend/"
 scalingo env-set LASUITE_NGINX_DIR="."
-scalingo env-set LASUITE_SCRIPT_POSTCOMPILE="bin/buildpack_postcompile.sh"
-scalingo env-set LASUITE_SCRIPT_POSTFRONTEND="bin/buildpack_postfrontend.sh"
+scalingo env-set LASUITE_SCRIPT_POSTCOMPILE="deploy/paas/buildpack_postcompile.sh"
+scalingo env-set LASUITE_SCRIPT_POSTFRONTEND="deploy/paas/buildpack_postfrontend.sh"
 ```
 
 ### Database and Cache
@@ -175,11 +175,11 @@ On Scalingo, the application runs as follows:
 2. **Runtime**:
    - Nginx serves static files and proxies to the backend
    - Gunicorn runs the Django WSGI application
-   - Both processes are managed by the `bin/buildpack_start.sh` script
+   - Both processes are managed by the `deploy/paas/buildpack_start.sh` script
 
 ## Additional Resources
 
 - [Scalingo Documentation](https://doc.scalingo.com/)
 - [Suite Numérique Buildpack](https://github.com/suitenumerique/buildpack)
-- [Meet Environment Variables](../../src/helm/meet/README.md)
+- [Meet Environment Variables](../../deploy/kubernetes/helm/meet/README.md)
 - [Django Configurations Documentation](https://django-configurations.readthedocs.io/)

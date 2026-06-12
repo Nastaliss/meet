@@ -9,7 +9,7 @@
 
 ```bash
 mkdir -p keycloak/env.d && cd keycloak
-curl -o compose.yaml https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/docs/examples/compose/keycloak/compose.yaml
+curl -o compose.yaml https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/deploy/docker/examples/keycloak/compose.yaml
 curl -o env.d/kc_postgresql https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/env.d/production.dist/kc_postgresql
 curl -o env.d/keycloak https://raw.githubusercontent.com/suitenumerique/meet/refs/heads/main/env.d/production.dist/keycloak
 ```
